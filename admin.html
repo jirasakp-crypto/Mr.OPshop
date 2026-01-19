@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard - MR.OPshop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Sarabun', sans-serif; }
+        .sidebar { min-height: 100vh; background: #343a40; color: #fff; }
+        .sidebar a { color: #cfd2d6; text-decoration: none; padding: 15px; display: block; border-bottom: 1px solid #4b545c; }
+        .sidebar a:hover, .sidebar a.active { background: #495057; color: #fff; }
+        .stat-card { border: none; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .bg-gradient-primary { background: linear-gradient(45deg, #4e73df, #224abe); color: white; }
+        .bg-gradient-success { background: linear-gradient(45deg, #1cc88a, #13855c); color: white; }
+        .bg-gradient-warning { background: linear-gradient(45deg, #f6c23e, #dda20a); color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="modal fade" id="adminLoginModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white justify-content-center">
+                    <h5 class="modal-title"><i class="bi bi-shield-lock"></i> เข้าสู่ระบบ Admin</h5>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label>Username</label>
+                        <input type="text" id="adminUser" class="form-control" placeholder="admin">
+                    </div>
+                    <div class="mb-3">
+                        <label>Password</label>
+                        <input type="password" id="adminPass" class="form-control" placeholder="1234">
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="performAdminLogin()">เข้าสู่ระบบ</button>
+                    <div class="text-center mt-3">
+                        <a href="index.html" class="text-decoration-none small text-muted">กลับหน้าเว็บไซต์หลัก</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminPanel" style="display: none;">
+        <nav class="navbar navbar-dark bg-dark sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"> Admin <small class="fs-6 text-muted">| ระบบจัดการหลังบ้าน</small></a>
+                <button class="btn btn-outline-light btn-sm" onclick="adminLogout()">ออกจากระบบ</button>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-2 sidebar p-0 d-none d-md-block">
+                    <div class="text-center py-4">
+                        <i class="bi bi-person-circle fs-1"></i>
+                        <h6 class="mt-2">Admin Master</h6>
+                    </div>
+                    <a href="#" class="active"><i class="bi bi-speedometer2 me-2"></i> ภาพรวม (Dashboard)</a>
+                    
+                    <div class="p-3">
+                        <div class="card bg-primary text-white mb-3 p-2">
+                            <small>ยอดขายรวม</small>
+                            <h4 class="fw-bold mb-0" id="adminTotalSales">฿0</h4>
+                        </div>
+                        <div class="card bg-success text-white mb-3 p-2">
+                            <small>ออเดอร์ทั้งหมด</small>
+                            <h4 class="fw-bold mb-0" id="adminTotalOrders">0</h4>
+                        </div>
+                        <div class="card bg-warning text-white mb-3 p-2">
+                            <small>รอจัดส่ง</small>
+                            <h4 class="fw-bold mb-0" id="adminPendingCount">0</h4>
+                        </div>
+                    </div>
+
+                    <a href="index.html" target="_blank"><i class="bi bi-globe me-2"></i> ไปหน้าบ้าน</a>
+                </div>
+
+                <div class="col-md-10 p-4">
+                    <h4 class="mb-4">ภาพรวมร้านค้า</h4>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="card stat-card bg-gradient-primary h-100">
+                                <div class="card-body">
+                                    <h6 class="text-uppercase mb-2">ยอดขายรวมทั้งหมด</h6>
+                                    <h2 class="fw-bold" id="totalRevenue">฿0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card stat-card bg-gradient-success h-100">
+                                <div class="card-body">
+                                    <h6 class="text-uppercase mb-2">ออเดอร์ทั้งหมด</h6>
+                                    <h2 class="fw-bold" id="totalOrders">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card stat-card bg-gradient-warning h-100">
+                                <div class="card-body">
+                                    <h6 class="text-uppercase mb-2">รอการจัดส่ง</h6>
+                                    <h2 class="fw-bold" id="pendingOrders">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-bold"><i class="bi bi-list-check text-primary"></i> จัดการรายการสั่งซื้อ (Order Management)</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">Order ID</th>
+                                            <th>ลูกค้า</th>
+                                            <th>ยอดรวม</th>
+                                            <th>สถานะปัจจุบัน</th>
+                                            <th>เปลี่ยนสถานะ</th>
+                                            <th>จัดการ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminOrderTable">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="orderDetailModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold">รายละเอียดสินค้า</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0" id="modalItemsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- 1. ระบบ Login ---
+        const ADMIN_USER = "admin";
+        const ADMIN_PASS = "1234"; 
+        let loginModal;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loginModal = new bootstrap.Modal(document.getElementById('adminLoginModal'));
+            
+            if (!sessionStorage.getItem('adminLoggedIn')) {
+                loginModal.show();
+            } else {
+                showDashboard();
+            }
+        });
+
+        function performAdminLogin() {
+            const u = document.getElementById('adminUser').value;
+            const p = document.getElementById('adminPass').value;
+
+            if (u === ADMIN_USER && p === ADMIN_PASS) {
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                loginModal.hide();
+                showDashboard();
+            } else {
+                alert('Username หรือ Password ไม่ถูกต้อง!');
+            }
+        }
+
+        function adminLogout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            location.reload();
+        }
+
+        function showDashboard() {
+            document.getElementById('adminPanel').style.display = 'block';
+            loadAdminData();
+        }
+
+        // --- 2. โหลดข้อมูลและคำนวณยอดเงิน ---
+        function loadAdminData() {
+            const history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            const tbody = document.getElementById('adminOrderTable');
+            tbody.innerHTML = '';
+
+            let revenue = 0; // ตัวแปรเก็บยอดขายรวม
+            let pendingCount = 0; // ตัวแปรเก็บจำนวนรอจัดส่ง
+
+            if (history.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">ยังไม่มีรายการสั่งซื้อ</td></tr>`;
+                updateDashboardStats(0, 0, 0);
+                return;
+            }
+
+            // วนลูปออเดอร์ (ล่าสุดอยู่บน)
+            history.slice().reverse().forEach((order) => {
+                
+                // --- ส่วนคำนวณยอดขาย ---
+                // เช็คว่าถ้าสถานะไม่ใช่ 'ยกเลิก' ให้เอายอดเงินมารวม
+                if (order.status !== 'ยกเลิก') {
+                    revenue += Number(order.total);
+                }
+
+                // นับจำนวนที่ต้องจัดส่ง
+                if (order.status === 'รอตรวจสอบ' || order.status === 'ที่ต้องจัดส่ง') {
+                    pendingCount++;
+                }
+
+                // เลือกสีป้ายสถานะ
+                let badgeColor = 'bg-secondary';
+                if (order.status === 'รอตรวจสอบ') badgeColor = 'bg-warning text-dark';
+                else if (order.status === 'ที่ต้องจัดส่ง') badgeColor = 'bg-info text-dark';
+                else if (order.status === 'กำลังจัดส่ง') badgeColor = 'bg-primary';
+                else if (order.status === 'สำเร็จ') badgeColor = 'bg-success';
+                else if (order.status === 'ยกเลิก') badgeColor = 'bg-danger';
+
+                // หา index จริง
+                const realIndex = history.findIndex(o => o.orderId === order.orderId);
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="ps-4">
+                        <span class="fw-bold text-primary">#${order.orderId}</span><br>
+                        <small class="text-muted">${order.date}</small>
+                    </td>
+                    <td>
+                        <div class="fw-bold">${order.customerName || 'ลูกค้าทั่วไป'}</div>
+                        <small class="text-muted text-truncate d-inline-block" style="max-width: 150px;">
+                            ${order.address || '-'}
+                        </small>
+                    </td>
+                    <td class="fw-bold text-danger">฿${parseInt(order.total).toLocaleString()}</td>
+                    <td>
+                        <span class="badge ${badgeColor} rounded-pill px-3">${order.status || 'รอตรวจสอบ'}</span>
+                    </td>
+                    <td>
+                        <div class="input-group input-group-sm" style="width: 160px;">
+                            <select class="form-select" id="statusSelect-${realIndex}">
+                                <option value="รอตรวจสอบ" ${order.status === 'รอตรวจสอบ' ? 'selected' : ''}>รอตรวจสอบ</option>
+                                <option value="ที่ต้องจัดส่ง" ${order.status === 'ที่ต้องจัดส่ง' ? 'selected' : ''}>ที่ต้องจัดส่ง</option>
+                                <option value="กำลังจัดส่ง" ${order.status === 'กำลังจัดส่ง' ? 'selected' : ''}>กำลังจัดส่ง</option>
+                                <option value="สำเร็จ" ${order.status === 'สำเร็จ' ? 'selected' : ''}>สำเร็จ</option>
+                                <option value="ยกเลิก" ${order.status === 'ยกเลิก' ? 'selected' : ''}>ยกเลิก</option>
+                            </select>
+                            <button class="btn btn-outline-primary" onclick="updateStatus(${realIndex})">
+                                <i class="bi bi-save"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-light border" onclick="viewItems('${order.orderId}')">
+                            <i class="bi bi-eye"></i> ดูสินค้า
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // ส่งค่าที่คำนวณเสร็จแล้วไปแสดงผล
+            updateDashboardStats(revenue, history.length, pendingCount);
+        }
+
+        // --- 3. ฟังก์ชันอัปเดตตัวเลขหน้าเว็บ ---
+        function updateDashboardStats(revenue, totalOrders, pendingCount) {
+            const formattedRevenue = '฿' + revenue.toLocaleString();
+            const formattedOrders = totalOrders.toLocaleString();
+            const formattedPending = pendingCount.toLocaleString();
+
+            // กล่องใหญ่ 3 กล่องตรงกลาง
+            if(document.getElementById('totalRevenue')) document.getElementById('totalRevenue').innerText = formattedRevenue;
+            if(document.getElementById('totalOrders')) document.getElementById('totalOrders').innerText = formattedOrders;
+            if(document.getElementById('pendingOrders')) document.getElementById('pendingOrders').innerText = formattedPending;
+
+            // กล่องเล็กด้านซ้าย (Sidebar)
+            if(document.getElementById('adminTotalSales')) document.getElementById('adminTotalSales').innerText = formattedRevenue;
+            if(document.getElementById('adminTotalOrders')) document.getElementById('adminTotalOrders').innerText = formattedOrders;
+            if(document.getElementById('adminPendingCount')) document.getElementById('adminPendingCount').innerText = formattedPending;
+        }
+
+        // --- 4. ฟังก์ชันบันทึกสถานะ ---
+        function updateStatus(index) {
+            let history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            
+            const newStatus = document.getElementById(`statusSelect-${index}`).value;
+            
+            history[index].status = newStatus;
+            localStorage.setItem('orderHistory', JSON.stringify(history));
+            
+            // โหลดข้อมูลใหม่ทันที เพื่อให้ยอดขายคำนวณใหม่ (ถ้ายกเลิก ยอดจะลด)
+            loadAdminData(); 
+            alert(`✅ อัปเดตสถานะเป็น "${newStatus}" เรียบร้อย`);
+        }
+
+        // --- 5. ฟังก์ชันดูสินค้า (Modal) ---
+        function viewItems(orderId) {
+            const history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            const order = history.find(o => o.orderId === orderId);
+            
+            if (!order) return;
+
+            const content = document.getElementById('modalItemsContent');
+            let html = '<ul class="list-group list-group-flush">';
+            
+            order.items.forEach(item => {
+                html += `
+                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                        <div class="d-flex align-items-center">
+                            <img src="${item.img}" width="50" height="50" class="rounded me-3 border" style="object-fit:cover;">
+                            <div>
+                                <h6 class="mb-0 fw-bold">${item.name}</h6>
+                                <small class="text-muted">ราคาต่อชิ้น: ฿${item.price}</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-secondary rounded-pill">x ${item.qty}</span>
+                            <div class="fw-bold mt-1">฿${(item.price * item.qty).toLocaleString()}</div>
+                        </div>
+                    </li>
+                `;
+            });
+            html += '</ul>';
+            html += `<div class="p-3 bg-light text-end fw-bold">ยอดสุทธิ: <span class="text-danger fs-5">฿${parseInt(order.total).toLocaleString()}</span></div>`;
+            
+            content.innerHTML = html;
+            new bootstrap.Modal(document.getElementById('orderDetailModal')).show();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>เกี่ยวกับเรา - MR.OPshop Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        /* CSS เฉพาะหน้านี้ (เพิ่มเติมจาก style.css หลัก) */
+        .about-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1200x400?text=About+Us+Banner');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .team-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+        .team-card:hover .team-img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+             <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="im/a20748d6-dd4d-4e6b-996c-9f5d8cfd97f3.gif" width="40" height="40" class="me-2 rounded-circle" alt="Logo">
+                 MR.OPshop
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">สินค้า</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-warning" href="about.html">เกี่ยวกับเรา</a></li>
+                </ul>
+                <ul class="navbar-nav align-items-center" id="navUserMenu"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="about-header mb-5">
+        <h1 class="display-4 fw-bold">เกี่ยวกับเรา</h1>
+        <p class="lead text-warning">"MR.OPshop ปลุกความ OP ในตัวคุณ"</p>
+    </header>
+
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6">
+                <img src="im/Screenshot 2026-01-16 090427.png" class="img-fluid rounded shadow-lg" alt="Story">
+            </div>
+            <div class="col-md-6 ps-md-5 mt-4 mt-md-0">
+                <h2 class="fw-bold mb-3">เรื่องราวของ <span class="text-warning">MR.OPshop Shop</span></h2>
+                <p class="text-muted">
+                    "ทำไมต้องธรรมดา... ในเมื่อคุณเลือกที่จะ OP ได้?" MR.OPshop เกิดขึ้นจากความหงุดหงิดของพวกเราเอง... กลุ่มคนที่รักไอทีแต่หาอุปกรณ์ที่ "ใช่" และ "สุด" จริงๆ ได้ยากในตลาด เราจึงตั้งร้านนี้ขึ้นด้วยปณิธานว่า "สินค้าทุกชิ้นต้อง OP" คือต้องคุ้มค่า แรง และตอบโจทย์การใช้งานจริง
+                <p class="text-muted">
+                    จากร้านเล็กๆ ที่เริ่มต้นด้วยการแนะนำของให้เพื่อน วันนี้เรากลายเป็นศูนย์รวม IT Gadgets ที่คัดมาแล้วว่า "ของมันต้องมี" เพื่อให้ Setup ของคุณไม่อายใคร และประสิทธิภาพการทำงานของคุณพุ่งทะยานถึงขีดสุด
+                </p>
+                <a href="products.html" class="btn btn-dark mt-3"><i class="bi bi-shop"></i> เลือกซื้อสินค้าทันที</a>
+            </div>
+        </div>
+
+        <hr class="my-5">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold section-header">ทีมงานผู้จัดทำ</h2>
+            <p class="text-muted">ผู้อยู่เบื้องหลังความสำเร็จของเว็บไซต์</p>
+        </div>
+
+        <div class="row justify-content-center g-4 text-center">
+            <div class="col-md-4 col-lg-3">
+    <div class="card border-0 team-card h-100">
+        <div class="card-body">
+            <img src="im/f3d35e04-0290-4048-8f86-14d2f240d73e.jpg" 
+                 onmouseover="this.src='im/unnamed.jpg'" 
+                 onmouseout="this.src='im/f3d35e04-0290-4048-8f86-14d2f240d73e.jpg'" 
+                 class="rounded-circle team-img mb-3 shadow" 
+                 alt="Member 1">
+            
+            <h5 class="fw-bold">นาย จิรศักดิ์ พวงเพชร</h5>
+            <p class="text-warning mb-1">รหัสนักศึกษา: 68319090004</p>
+            <small class="text-muted">Designer & Front-end Developer</small>
+            </div>
+    </div>
+</div>
+
+            <div class="col-md-4 col-lg-3">
+    <div class="card border-0 team-card h-100">
+        <div class="card-body">
+            <img src="im/bd23a22d-d913-4071-aa91-c386affdcc9c.jpg" 
+                 onmouseover="this.src='im/Gemini_Generated_Image_fukjrgfukjrgfukj.png'" 
+                 onmouseout="this.src='im/bd23a22d-d913-4071-aa91-c386affdcc9c.jpg'" 
+                 class="rounded-circle team-img mb-3 shadow" 
+                 alt="Member 2">
+            
+            <h5 class="fw-bold">นาย ฆราวัตน์ ยอดเมืองเจริญ</h5>
+            <p class="text-warning mb-1">รหัสนักศึกษา: 68319090002</p>
+            <small class="text-muted">Back-end Developer & System Architect</small>
+            </div>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="bg-light py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h3 class="fw-bold"><i class="bi bi-geo-alt-fill text-danger"></i> ติดต่อเรา</h3>
+                    <p class="mt-3">หากมีข้อสงสัยเกี่ยวกับสินค้า หรือต้องการสอบถามข้อมูลเพิ่มเติม สามารถติดต่อเราได้ที่:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i> 095-816-3980</li>
+                        <li class="mb-2"><i class="bi bi-envelope-fill me-2"></i> contact@mropshop.com</li>
+                        <li class="mb-2"><i class="bi bi-line me-2"></i> @Mr_opshop</li>
+                        <li><i class="bi bi-clock-fill me-2"></i> เปิดทำการทุกวัน 09:00 - 18:00 น.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <div class="rounded overflow-hidden shadow-sm" style="height: 250px;">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3854.271582482349!2d102.08186367511352!3d14.977621985554686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31194cbadf0a27bb%3A0xd547e6d207ebd350!2sNakhon%20Ratchasima%20Technical%20College!5e0!3m2!1sen!2sth!4v1768791551204!5m2!1sen!2sth" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <h4 class="fw-bold text-warning">MR.OPshop</h4>
+            <p>MR.OPshop ปลุกความ OP ในตัวคุณ</p>
+            <div class="mb-3">
+                <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+            </div>
+            <small class="text-muted">&copy; 2024 MR.OPshop Shop. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold">เข้าสู่ระบบ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label>อีเมล</label>
+                        <input type="email" id="loginEmail" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label>รหัสผ่าน</label>
+                        <input type="password" id="loginPass" class="form-control">
+                    </div>
+                    <button class="btn btn-dark w-100" onclick="loginUser()">Login</button>
+                    <div class="text-center mt-3">
+                        ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิกที่นี่</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="offcanvas-title"><i class="bi bi-cart3"></i> ตะกร้าสินค้าของคุณ</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsList" class="flex-grow-1 overflow-auto"></div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+                    <span>ยอดรวม:</span>
+                    <span id="cartTotalPrice" class="text-danger">฿0</span>
+                </div>
+                <button class="btn btn-success w-100 py-2 fs-5" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

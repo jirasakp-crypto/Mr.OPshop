@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> MR.OPshop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="im/a20748d6-dd4d-4e6b-996c-9f5d8cfd97f3.gif" width="40" height="40" class="me-2 rounded-circle" alt="Logo">
+                 MR.OPshop
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">สินค้า</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">เกี่ยวกับเรา</a></li>
+                </ul>
+                
+                <ul class="navbar-nav align-items-center" id="navUserMenu">
+                    </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="im/Screenshot 2026-01-16 090427.png" class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>ยินดีต้อนรับสู่  MR.OPshop</h5>
+                    <p>MR.OPshop ปลุกความ OP ในตัวคุณ</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="im/ดีไซน์ที่ยังไม่ได้ตั้งชื่อ.png" class="d-block w-100" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="container my-5">
+        <h2 class="text-center mb-4 fw-bold">สินค้าแนะนำ</h2>
+        <div class="container my-5">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            
+            <div class="col">
+                <div class="card product-card h-100 shadow-sm">
+                    <img src="im/Odyssey-Ark-1024x768.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Odyssey Ark</h5>
+                        <p class="text-danger fw-bold fs-5">฿95,000</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary w-50" 
+                                onclick="showDetails(this)"
+                                data-id="Monitor01"
+                                data-name="Odyssey Ark"
+                                data-price="95000"
+                                data-img="im/Odyssey-Ark-1024x768.jpg"
+                                data-brand="Samsung"
+                                data-model="Odyssey Ark"
+                                data-desc="หน้าจอขนาด 55 นิ้ว ความโค้ง 1000R หมุนแนวตั้งได้">
+                                รายละเอียด
+                            </button>
+                            <button class="btn btn-primary w-50" 
+                                onclick="addToCart('Monitor01', 'Odyssey Ark', 95000, 'im/Odyssey-Ark-1024x768.jpg')">
+                                เพิ่มลงตะกร้า
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card product-card h-100 shadow-sm">
+                    <img src="im/maxresdefault.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Wooting 60HE+</h5>
+                        <p class="text-danger fw-bold fs-5">฿7,590</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary w-50" 
+                                onclick="showDetails(this)"
+                                data-id="Wooting01"
+                                data-name="Wooting 60HE+"
+                                data-price="7590"
+                                data-img="im/maxresdefault.jpg"
+                                data-brand="Wooting"
+                                data-model="60HE+"
+                                data-desc="คีย์บอร์ด 60% ที่เร็วที่สุดในโลก Rapid Trigger">
+                                รายละเอียด
+                            </button>
+                            <button class="btn btn-primary w-50" 
+                                onclick="addToCart('Wooting01', 'Wooting 60HE+', 7590, 'im/maxresdefault.jpg')">
+                                เพิ่มลงตะกร้า
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card product-card h-100 shadow-sm">
+                    <img src="im/Maxwell_Gallery_600x_PC_Blue_1200x.webp" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Audeze Maxwell</h5>
+                        <p class="text-danger fw-bold fs-5">฿12,900</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary w-50" 
+                                onclick="showDetails(this)"
+                                data-id="Audeze01"
+                                data-name="Audeze Maxwell"
+                                data-price="12900"
+                                data-img="im/Maxwell_Gallery_600x_PC_Blue_1200x.webp"
+                                data-brand="Audeze"
+                                data-model="Maxwell Wireless"
+                                data-desc="หูฟังเกมมิ่งไร้สายที่ดีที่สุดในตลาด ไดรเวอร์ Planar Magnetic">
+                                รายละเอียด
+                            </button>
+                            <button class="btn btn-primary w-50" 
+                                onclick="addToCart('Audeze01', 'Audeze Maxwell', 12900, 'im/Maxwell_Gallery_600x_PC_Blue_1200x.webp')">
+                                เพิ่มลงตะกร้า
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <div class="text-center mt-4">
+            <a href="products.html" class="btn btn-outline-dark">ดูสินค้าทั้งหมด</a>
+        </div>
+    </div>
+    </div>
+
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold">เข้าสู่ระบบ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label>อีเมล</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label>รหัสผ่าน</label>
+                        <input type="password" id="loginPass" class="form-control" placeholder="Password">
+                    </div>
+                    <button class="btn btn-dark w-100" onclick="loginUser()">Login</button>
+                    <div class="text-center mt-3">
+                        ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิกที่นี่</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="offcanvas-title"><i class="bi bi-cart3"></i> ตะกร้าสินค้าของคุณ</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsList" class="flex-grow-1 overflow-auto"></div>
+            
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+                    <span>ยอดรวม:</span>
+                    <span id="cartTotalPrice" class="text-danger">฿0</span>
+                </div>
+                <button class="btn btn-success w-100 py-2 fs-5" onclick="checkout()">
+                    ยืนยันการสั่งซื้อ (Checkout)
+                </button>
+            </div>
+        </div>
+    </div>
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title fw-bold">เข้าสู่ระบบ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label>อีเมล</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com">
+                </div>
+                <div class="mb-3">
+                    <label>รหัสผ่าน</label>
+                    <input type="password" id="loginPass" class="form-control" placeholder="Password">
+                </div>
+                <button class="btn btn-dark w-100" onclick="loginUser()">Login</button>
+                <div class="text-center mt-3">
+                    ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิกที่นี่</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="productDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold" id="detailModalTitle">ชื่อสินค้า</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <img id="detailModalImg" src="" class="img-fluid rounded shadow-sm w-100">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="text-danger fw-bold mb-3" id="detailModalPrice">฿0</h3>
+                            <div class="mb-3">
+                                <strong>ยี่ห้อ:</strong> <span id="detailBrand">-</span><br>
+                                <strong>รุ่น:</strong> <span id="detailModel">-</span>
+                            </div>
+                            <p id="detailDesc" class="text-muted"></p>
+                            <button id="modalAddBtn" class="btn btn-success w-100 py-2 mt-3">
+                                <i class="bi bi-cart-plus"></i> เพิ่มลงตะกร้า
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

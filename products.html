@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Products -  MR.OPshop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="im/a20748d6-dd4d-4e6b-996c-9f5d8cfd97f3.gif" width="40" height="40" class="me-2 rounded-circle">
+                 MR.OPshop
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">สินค้า</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">เกี่ยวกับเรา</a></li>
+                </ul>
+
+                <div id="userActionZone" class="ms-3 d-flex align-items-center gap-3">
+                    </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="text-center mb-4">สินค้าทั้งหมด</h2>
+        
+        <ul class="nav nav-pills mb-4 justify-content-center" id="pills-tab" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab1">Gaming gear</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab2">Luxury Editions</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab3">Professional Gear</button></li>
+        </ul>
+
+        <div class="tab-content" id="pills-tabContent">
+            
+            <div class="tab-pane fade show active" id="tab1">
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    
+                    <div class="col">
+                        <div class="card product-card h-100 shadow-sm">
+                            <img src="im/Odyssey-Ark-1024x768.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;">
+                            <div class="card-body">
+                                <h5 class="card-title">Odyssey Ark</h5>
+                                <p class="text-danger fw-bold fs-5">฿95,000</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-secondary w-50" 
+                                        onclick="showDetails(this)"
+                                        data-id="Monitor01"
+                                        data-name="Odyssey Ark"
+                                        data-price="95000"
+                                        data-img="im/Odyssey-Ark-1024x768.jpg"
+                                        data-brand="Samsung"
+                                        data-model="Odyssey Ark"
+                                        data-desc="หน้าจอขนาด 55 นิ้ว ความโค้ง 1000R หมุนแนวตั้งได้ (Cockpit Mode) ความละเอียด 4K 165Hz">
+                                        รายละเอียด
+                                    </button>
+                                    <button class="btn btn-primary w-50" 
+                                        onclick="addToCart('Monitor01', 'Odyssey Ark', 95000, 'im/Odyssey-Ark-1024x768.jpg')">
+                                        เพิ่มลงตะกร้า
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card product-card h-100 shadow-sm">
+                            <img src="im/hq720.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;">
+                            <div class="card-body">
+                                <h5 class="card-title">Finalmouse UltralightX</h5>
+                                <p class="text-danger fw-bold fs-5">฿10,000</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-secondary w-50" 
+                                        onclick="showDetails(this)"
+                                        data-id="Mouse02"
+                                        data-name="Finalmouse UltralightX"
+                                        data-price="10000"
+                                        data-img="im/hq720.jpg"
+                                        data-brand="Finalmouse"
+                                        data-model="UltralightX"
+                                        data-desc="เน้นความเบาสุดขีดสำหรับนักแข่ง E-Sports โครงสร้างเป็นรูเพื่อลดน้ำหนัก">
+                                        รายละเอียด
+                                    </button>
+                                    <button class="btn btn-primary w-50" 
+                                        onclick="addToCart('Mouse02', 'Finalmouse UltralightX', 10000, 'im/hq720.jpg')">
+                                        เพิ่มลงตะกร้า
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/maxresdefault.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Wooting 60HE+">
+        <div class="card-body">
+            <h5 class="card-title">Wooting 60HE+</h5>
+            <p class="text-danger fw-bold fs-5">฿7,590</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="Wooting01"
+                    data-name="Wooting 60HE+"
+                    data-price="7590"
+                    data-img="im/maxresdefault.jpg"
+                    data-brand="Wooting"
+                    data-model="60HE+ Module"
+                    data-desc="คีย์บอร์ด 60% ที่เร็วที่สุดในโลก (The King of Rapid Trigger) ใช้สวิตช์แม่เหล็ก Lekker ปรับระยะกดได้ละเอียด 0.1 มม. เพื่อการตอบสนองระดับ God-tier">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('Wooting01', 'Wooting 60HE+', 7590, 'im/maxresdefault.jpg')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/collections-featured-image-mouse-pads-01_4ae156cc-dc0c-43ec-9092-08ab4c18d1be.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Artisan Mousepad">
+        <div class="card-body">
+            <h5 class="card-title">Artisan Ninja FX Zero (Soft)</h5>
+            <p class="text-danger fw-bold fs-5">฿2,890</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="Artisan01"
+                    data-name="Artisan Ninja FX Zero (Soft)"
+                    data-price="2890"
+                    data-img="im/collections-featured-image-mouse-pads-01_4ae156cc-dc0c-43ec-9092-08ab4c18d1be.jpg"
+                    data-brand="Artisan JP"
+                    data-model="Ninja FX Zero Soft XL"
+                    data-desc="แผ่นรองเมาส์ Endgame จากญี่ปุ่น (Made in Japan) ผิวสัมผัสทอพิเศษ ให้ความสมดุลระหว่าง Speed และ Control ดีที่สุด ทนความชื้นและเหงื่อ">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('Artisan01', 'Artisan Ninja FX Zero (Soft)', 2890, 'im/collections-featured-image-mouse-pads-01_4ae156cc-dc0c-43ec-9092-08ab4c18d1be.jpg')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/Maxwell_Gallery_600x_PC_Blue_1200x.webp" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Audeze Maxwell">
+        <div class="card-body">
+            <h5 class="card-title">Audeze Maxwell Wireless</h5>
+            <p class="text-danger fw-bold fs-5">฿12,900</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="Audeze01"
+                    data-name="Audeze Maxwell Wireless"
+                    data-price="12900"
+                    data-img="im/Maxwell_Gallery_600x_PC_Blue_1200x.webp"
+                    data-brand="Audeze"
+                    data-model="Maxwell Xbox/PC Version"
+                    data-desc="หูฟังเกมมิ่งไร้สายที่ดีที่สุดในตลาด ใช้ไดรเวอร์ Planar Magnetic ขนาด 90มม. ให้เสียงระดับ Audiophile แบตเตอรี่อึด 80+ ชั่วโมง">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('Audeze01', 'Audeze Maxwell Wireless', 12900, 'im/Maxwell_Gallery_600x_PC_Blue_1200x.webp')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    </div>
+            </div>
+
+ <div class="tab-pane fade" id="tab2">
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    
+                    <div class="col">
+                        <div class="card product-card h-100 shadow-sm">
+                            <img src="im/MJ Mouse Diamond Luxury Edition - Inlaid Unique Swarovski Strass or Real Diamonds.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;">
+                            <div class="card-body">
+                                <h5 class="card-title">MJ Mouse Diamond Luxury Edition</h5>
+                                <p class="text-danger fw-bold fs-5">฿35,000,000</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-secondary w-50" 
+                                        onclick="showDetails(this)"
+                                        data-id="Mouse01"
+                                        data-name="MJ Mouse Diamond Luxury Edition"
+                                        data-price="35000000"
+                                        data-img="im/MJ Mouse Diamond Luxury Edition - Inlaid Unique Swarovski Strass or Real Diamonds.jpg"
+                                        data-brand="MJ Art-Studio"
+                                        data-model="Diamond Luxury Edition"
+                                        data-desc="เป็นเมาส์สั่งทำพิเศษ ประดับด้วยเพชรแท้หรือคริสตัล Swarovski บนตัวเรือนทองคำหรือโลหะมีค่า">
+                                        รายละเอียด
+                                    </button>
+                                    <button class="btn btn-primary w-50" 
+                                        onclick="addToCart('Mouse01', 'MJ Mouse Diamond Luxury Edition', 35000000, 'im/MJ Mouse Diamond Luxury Edition - Inlaid Unique Swarovski Strass or Real Diamonds.jpg')">
+                                        เพิ่มลงตะกร้า
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card product-card h-100 shadow-sm">
+                            <img src="im/Diamond-Snowflake-3.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;">
+                            <div class="card-body">
+                                <h5 class="card-title">iPhone รุ่นพิเศษ (Diamond Snowflake)</h5>
+                                <p class="text-danger fw-bold fs-5">฿20,000,000</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-secondary w-50" 
+                                        onclick="showDetails(this)"
+                                        data-id="Phone01"
+                                        data-name="iPhone รุ่นพิเศษ (Diamond Snowflake)"
+                                        data-price="20000000"
+                                        data-img="im/Diamond-Snowflake-3.jpg"
+                                        data-brand="Caviar"
+                                        data-model="Diamond Snowflake"
+                                        data-desc="รุ่น Snowflake ตัวเครื่องทำจากทองคำขาว 18K ประดับเพชรกว่า 500 เม็ด และมีจี้เพชรขนาดใหญ่ของ Graff อยู่ตรงกลาง">
+                                        รายละเอียด
+                                    </button>
+                                    <button class="btn btn-primary w-50" 
+                                        onclick="addToCart('Phone01', 'iPhone รุ่นพิเศษ (Diamond Snowflake)', 20000000, 'im/Diamond-Snowflake-3.jpg')">
+                                        เพิ่มลงตะกร้า
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/worlds-most-costly-iphone-worth-crores-check-price-details.webp" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Falcon Supernova">
+        <div class="card-body">
+            <h5 class="card-title">Falcon Supernova iPhone 6 Pink Diamond</h5>
+            <p class="text-danger fw-bold fs-5">฿1,650,000,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="PhoneLux01"
+                    data-name="Falcon Supernova iPhone 6 Pink Diamond"
+                    data-price="1650000000"
+                    data-img="im/worlds-most-costly-iphone-worth-crores-check-price-details.webp"
+                    data-brand="FALCON"
+                    data-model="Supernova Pink Diamond"
+                    data-desc="สมาร์ทโฟนที่แพงที่สุดในโลก ตัวเครื่องทองคำ Platinum เคลือบ 24K ด้านหลังประดับด้วย Pink Diamond ขนาดใหญ่ หายากที่สุดในโลก">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('PhoneLux01', 'Falcon Supernova iPhone 6 Pink Diamond', 1650000000, 'im/worlds-most-costly-iphone-worth-crores-check-price-details.webp')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                    <div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/118a09_18b5af30fa404e0e87fa358e4aead5d5~mv2.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="PS5 Gold">
+        <div class="card-body">
+            <h5 class="card-title">PS5 Golden Controller</h5>
+            <p class="text-danger fw-bold fs-5">฿499,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="PS5Gold01"
+                    data-name="PS5 Golden Controller"
+                    data-price="499000"
+                    data-img="im/118a09_18b5af30fa404e0e87fa358e4aead5d5~mv2.jpg"
+                    data-brand="Sony / Caviar"
+                    data-model="DualSense Gold Edition"
+                    data-desc="จอยคอนโทรลเลอร์ PS5 หุ้มทองคำแท้ 24K รุ่น Limited Edition น้ำหนักรวมทองคำ 150 กรัม พร้อมงานประกอบทำมือสุดประณีต">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('PS5Gold01', 'PS5 Golden Controller', 499000, 'im/118a09_18b5af30fa404e0e87fa358e4aead5d5~mv2.jpg')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/xbox-gold-controller.avif" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Xbox Gold">
+        <div class="card-body">
+            <h5 class="card-title">24K Gold Xbox Controller</h5>
+            <p class="text-danger fw-bold fs-5">฿450,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="XboxGold01"
+                    data-name="24K Gold Xbox Controller"
+                    data-price="450000"
+                    data-img="im/xbox-gold-controller.avif"
+                    data-brand="Microsoft / Caviar"
+                    data-model="Series X Gold Edition"
+                    data-desc="คอนโทรลเลอร์ Xbox Series X หุ้มด้วยทองคำแท้ 24K บริสุทธิ์ งานประกอบมือ (Handcrafted) น้ำหนักทองรวมกว่า 200 กรัม">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('XboxGold01', '24K Gold Xbox Controller', 450000, 'im/xbox-gold-controller.avif')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/The-Seneca-First-Edition-in-Oxide-Gray.webp" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="The Seneca">
+        <div class="card-body">
+            <h5 class="card-title">The Seneca First Edition</h5>
+            <p class="text-danger fw-bold fs-5">฿150,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="KeyboardCustom01"
+                    data-name="The Seneca First Edition"
+                    data-price="150000"
+                    data-img="im/The-Seneca-First-Edition-in-Oxide-Gray.webp"
+                    data-brand="ai03 / Bisoromi"
+                    data-model="Seneca FE"
+                    data-desc="คีย์บอร์ด Custom Mechanical ระดับ Ultra-High End ดีไซน์ Seamless ไร้รอยต่อ ผลิตจากทองเหลืองและอลูมิเนียมเกรดอากาศยาน หายากมาก">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('KeyboardCustom01', 'The Seneca First Edition', 150000, 'im/The-Seneca-First-Edition-in-Oxide-Gray.webp')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+            </div>
+            <div class="tab-pane fade" id="tab3">
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+
+ <div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/New-Project-41.avif" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Sony BVM-HX310">
+        <div class="card-body">
+            <h5 class="card-title">Sony BVM-HX310</h5>
+            <p class="text-danger fw-bold fs-5">฿1,150,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="MonitorPro01"
+                    data-name="Sony BVM-HX310"
+                    data-price="1150000"
+                    data-img="im/New-Project-41.avif"
+                    data-brand="Sony"
+                    data-model="BVM-HX310"
+                    data-desc="จอ Master Monitor เกรดสตูดิโอระดับโลก ขนาด 31 นิ้ว 4K HDR ความสว่าง 1,000 nits คงที่ แม่นยำที่สุดสำหรับการทำ Color Grading">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('MonitorPro01', 'Sony BVM-HX310', 1150000, 'im/New-Project-41.avif')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>                   
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/Varjo_XR-4_2026_2_700x700.webp" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Varjo XR-4">
+        <div class="card-body">
+            <h5 class="card-title">Varjo XR-4</h5>
+            <p class="text-danger fw-bold fs-5">฿165,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="VRHeadset01"
+                    data-name="Varjo XR-4"
+                    data-price="165000"
+                    data-img="im/Varjo_XR-4_2026_2_700x700.webp"
+                    data-brand="Varjo"
+                    data-model="XR-4 Standard Edition"
+                    data-desc="แว่น Mixed Reality ความละเอียดระดับสายตามนุษย์ (Human-eye resolution) ด้วยจอ Dual Mini-LED 4K x 4K ต่อข้าง พร้อม LiDAR sensor">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('VRHeadset01', 'Varjo XR-4', 165000, 'im/Varjo_XR-4_2026_2_700x700.webp')">
+                    ซื้เพิ่มลงตะกร้าอเลย
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/Embody-Gaming-Chair-_-Feature-Image.png" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Herman Miller Embody">
+        <div class="card-body">
+            <h5 class="card-title">Herman Miller x Logitech G Embody</h5>
+            <p class="text-danger fw-bold fs-5">฿68,900</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="Chair01"
+                    data-name="Herman Miller x Logitech G Embody"
+                    data-price="68900"
+                    data-img="im/Embody-Gaming-Chair-_-Feature-Image.png"
+                    data-brand="Herman Miller"
+                    data-model="Embody Gaming"
+                    data-desc="เก้าอี้ Ergonomic ระดับโลกที่ออกแบบร่วมกับ Logitech G เพื่อเกมเมอร์โดยเฉพาะ ช่วยลดความเมื่อยล้าและระบายความร้อนได้ดีเยี่ยม รับประกัน 12 ปี">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('Chair01', 'Herman Miller x Logitech G Embody', 68900, 'im/Embody-Gaming-Chair-_-Feature-Image.png')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/IMG_3294-2.jpg" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Sennheiser HE 1">
+        <div class="card-body">
+            <h5 class="card-title">Sennheiser HE 1 (The Orpheus)</h5>
+            <p class="text-danger fw-bold fs-5">฿2,490,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="AudioGod01"
+                    data-name="Sennheiser HE 1 (The Orpheus)"
+                    data-price="2490000"
+                    data-img="im/IMG_3294-2.jpg"
+                    data-brand="Sennheiser"
+                    data-model="HE 1 Electrostatic System"
+                    data-desc="ที่สุดแห่งหูฟัง Electrostatic ระดับตำนาน มาพร้อมแอมป์หลอดสุญญากาศบนแท่นหินอ่อน Carrara นำเข้าจากอิตาลี (หินชนิดเดียวกับรูปปั้น Michaelangelo) ระบบมอเตอร์ไฟฟ้าเลื่อนเปิด-ปิดอัตโนมัติ ให้คุณภาพเสียงที่สมบูรณ์แบบที่สุดในโลก">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('AudioGod01', 'Sennheiser HE 1 (The Orpheus)', 2490000, 'im/IMG_3294-2.jpg')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col">
+    <div class="card product-card h-100 shadow-sm">
+        <img src="im/U87_1200x1200.webp" class="card-img-top" style="cursor:pointer; object-fit: cover; height: 300px;" alt="Neumann U 87 Ai">
+        <div class="card-body">
+            <h5 class="card-title">Neumann U 87 Ai Studio Set</h5>
+            <p class="text-danger fw-bold fs-5">฿145,000</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" 
+                    onclick="showDetails(this)"
+                    data-id="MicPro01"
+                    data-name="Neumann U 87 Ai Studio Set"
+                    data-price="145000"
+                    data-img="im/U87_1200x1200.webp"
+                    data-brand="Neumann"
+                    data-model="U 87 Ai (Studio Set)"
+                    data-desc="ไมโครโฟนคอนเดนเซอร์ระดับตำนานที่เป็น 'มาตรฐานอุตสาหกรรม' ของสตูดิโอทั่วโลก ให้เสียงที่อบอุ่นและเป็นธรรมชาติที่สุด ปรับรูปแบบการรับเสียงได้ 3 แบบ (Omni, Cardioid, Figure-8) มาพร้อม Shock mount EA 87 ในชุด">
+                    รายละเอียด
+                </button>
+                <button class="btn btn-primary w-50" 
+                    onclick="addToCart('MicPro01', 'Neumann U 87 Ai Studio Set', 145000, 'im/U87_1200x1200.webp')">
+                    เพิ่มลงตะกร้า
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    </div>
+            </div>
+    <div class="modal fade" id="productDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg"> 
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold" id="detailModalTitle">ชื่อสินค้า</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <img id="detailModalImg" src="" class="img-fluid rounded shadow-sm w-100">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="text-danger fw-bold mb-3" id="detailModalPrice">฿0</h3>
+                            
+                            <div class="mb-3">
+                                <strong>ยี่ห้อ:</strong> <span id="detailBrand">-</span><br>
+                                <strong>รุ่น:</strong> <span id="detailModel">-</span><br>
+                                <strong>สถานะ:</strong> <span class="text-success"><i class="bi bi-check-circle-fill"></i> พร้อมส่ง</span>
+                            </div>
+
+                            <div class="p-3 bg-light rounded">
+                                <h6 class="fw-bold">รายละเอียดสินค้า:</h6>
+                                <p id="detailDesc" class="text-muted mb-0">...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+                    <button type="button" id="modalAddBtn" class="btn btn-primary px-4">
+                        <i class="bi bi-cart-plus"></i> หยิบใส่ตะกร้า
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="offcanvas-title"><i class="bi bi-cart3"></i> ตะกร้าสินค้าของคุณ</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsList" class="flex-grow-1 overflow-auto">
+                </div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+                    <span>ยอดรวม:</span>
+                    <span id="cartTotalPrice" class="text-danger">฿0</span>
+                </div>
+                <button class="btn btn-success w-100 py-2 fs-5" onclick="checkout()">
+                    ยืนยันการสั่งซื้อ (Checkout)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold">เข้าสู่ระบบ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label>อีเมล</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label>รหัสผ่าน</label>
+                        <input type="password" id="loginPass" class="form-control" placeholder="Password">
+                    </div>
+                    <button class="btn btn-dark w-100" onclick="loginUser()">Login</button>
+                    <div class="text-center mt-3">
+                        ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิกที่นี่</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
